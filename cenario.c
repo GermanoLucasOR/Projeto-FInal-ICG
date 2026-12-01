@@ -7,8 +7,12 @@
 #include "objetos/tanques.h"
 #include "objetos/caixotes.h"
 #include "objetos/botijoes.h"
+
 #include "objetos/portas.h"
 #include "objetos/janelas.h"
+
+#include "objetos/moveisMadruga.h"
+#include "objetos/moveisFlorinda.h"
 
 static void desenharChao(void){
    glColor3f (0.8, 0.8, 0.8);
@@ -20,7 +24,6 @@ static void desenharChao(void){
       glVertex3f (-10.0, 0.0,  7.0);
    glEnd();
 }
-
 
 static void desenharParedeFundo(void){
    // Piso interno da Gloria, na mesma altura do patamar (y=3).
@@ -530,5 +533,9 @@ void desenharCenarioSolido(void){
     desenharTanques();
     desenharCaixotes();
     desenharBotijoes();
+
+    // Objetos internos das casas
+    desenharMoveisMadruga();
+    desenharMoveisFlorinda();
 }
 

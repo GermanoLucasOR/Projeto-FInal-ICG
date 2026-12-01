@@ -9,6 +9,9 @@
 #include "objetos/portas.h"
 #include "objetos/janelas.h"
 
+#include "objetos/moveisMadruga.h"
+#include "objetos/moveisFlorinda.h"
+
 #include <math.h>
 
 // Colisao entre o cilindro do personagem e uma caixa 3D.
@@ -237,6 +240,10 @@ int verificarColisoes(GLfloat x, GLfloat z, GLfloat pes){
     if (colisaoTanques(x, z, pes)) return 1;
     if (colisaoCaixotes(x, z, pes)) return 1;
     if (colisaoBotijoes(x, z, pes)) return 1;
+
+    // COlisa com os objetos das casas
+    if(colisaoMoveisMadruga(x, z, pes)) return 1;
+    if(colisaoMoveisFlorinda(x, z, pes)) return 1;
 
     // Parede esquerda do patio.
     if (colisaoParedeVertical3D(x,z,pes,-5.0,-9.0,3.0,0.0,7.0)) return 1;
