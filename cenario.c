@@ -13,6 +13,7 @@
 
 #include "objetos/moveisMadruga.h"
 #include "objetos/moveisFlorinda.h"
+#include "objetos/moveisClotilde.h"
 
 static void desenharChao(void){
    glColor3f (0.8, 0.8, 0.8);
@@ -537,5 +538,6 @@ void desenharCenarioSolido(void){
     // Objetos internos das casas
     desenharMoveisMadruga();
     desenharMoveisFlorinda();
+    desenharMoveisClotilde();
 }
 

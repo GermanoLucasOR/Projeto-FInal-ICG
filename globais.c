@@ -109,7 +109,7 @@ Lampada lampadas[NUM_LAMPADAS] = {
         // 2 - Seu Madruga
     {
         // Posicao da lampada
-        10.0f, 4.7f, 2.5f,
+        11.0f, 4.7f, 3.5f,
 
         // Posicao do interruptor
         6.06f, 1.4f, 3.7f,

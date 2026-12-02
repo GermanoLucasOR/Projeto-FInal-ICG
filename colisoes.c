@@ -11,6 +11,7 @@
 
 #include "objetos/moveisMadruga.h"
 #include "objetos/moveisFlorinda.h"
+#include "objetos/moveisClotilde.h"
 
 #include <math.h>
 
@@ -244,6 +245,7 @@ int verificarColisoes(GLfloat x, GLfloat z, GLfloat pes){
     // COlisa com os objetos das casas
     if(colisaoMoveisMadruga(x, z, pes)) return 1;
     if(colisaoMoveisFlorinda(x, z, pes)) return 1;
+    if(colisaoMoveisClotilde(x, z, pes)) return 1;
 
     // Parede esquerda do patio.
     if (colisaoParedeVertical3D(x,z,pes,-5.0,-9.0,3.0,0.0,7.0)) return 1;
