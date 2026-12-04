@@ -1,6 +1,7 @@
 #include "cenario.h"
 #include "geometria.h"
 #include "iluminacao.h"
+#include "texturas.h"
 
 #include "objetos/barril.h"
 #include "objetos/vasos.h"
@@ -16,13 +17,196 @@
 #include "objetos/moveisClotilde.h"
 
 static void desenharChao(void){
-   glColor3f (0.8, 0.8, 0.8);
+   ativarTextura(texturaChao);
+
+   if(texturaChao != 0)
+      glColor3f(1.0, 1.0, 1.0);
+   else
+      glColor3f(0.8, 0.8, 0.8);
+
    glBegin(GL_QUADS);
       glNormal3f(0.0, 1.0, 0.0);
-      glVertex3f (-10.0, 0.0, -20.0);
-      glVertex3f ( 20.0, 0.0, -20.0);
-      glVertex3f ( 20.0, 0.0,  7.0);
-      glVertex3f (-10.0, 0.0,  7.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 0.0, 0.0);
+      glVertex3f(-10.0, 0.0, -20.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 15.0, 0.0);
+      glVertex3f(20.0, 0.0, -20.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 15.0, 13.5);
+      glVertex3f(20.0, 0.0, 7.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 0.0, 13.5);
+      glVertex3f(-10.0, 0.0, 7.0);
+   glEnd();
+
+   desativarTextura();
+}
+
+static void desenharPisoMadruga(void){
+   ativarTextura(texturaPisoMadruga);
+
+   if(texturaPisoMadruga != 0)
+      glColor3f(1.0, 1.0, 1.0);
+   else
+      glColor3f(0.8, 0.8, 0.8);
+
+   glBegin(GL_QUADS);
+      glNormal3f(0.0, 1.0, 0.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 0.0, 0.0);
+      glVertex3f(6.0, 0.001, -2.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 0.0, 4.5);
+      glVertex3f(6.0, 0.001, 7.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 6.0, 4.5);
+      glVertex3f(18.0, 0.001, 7.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 6.0, 0.0);
+      glVertex3f(18.0, 0.001, -2.0);
+   glEnd();
+
+   desativarTextura();
+}
+
+static void desenharPisoFlorinda(void){
+   ativarTextura(texturaPisoFlorinda);
+
+   if(texturaPisoFlorinda != 0)
+      glColor3f(1.0, 1.0, 1.0);
+   else
+      glColor3f(0.8, 0.8, 0.8);
+
+   glBegin(GL_QUADS);
+      glNormal3f(0.0, 1.0, 0.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 0.0, 0.0);
+      glVertex3f(-2.0, 0.001, -19.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 0.0, 5.0);
+      glVertex3f(-2.0, 0.001, -9.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 3.5, 5.0);
+      glVertex3f(5.0, 0.001, -9.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 3.5, 0.0);
+      glVertex3f(5.0, 0.001, -19.0);
+   glEnd();
+
+   desativarTextura();
+}
+
+static void desenharPisoClotilde(void){
+   ativarTextura(texturaPisoClotilde);
+
+   if(texturaPisoClotilde != 0)
+      glColor3f(1.0, 1.0, 1.0);
+   else
+      glColor3f(0.8, 0.8, 0.8);
+
+   glBegin(GL_QUADS);
+      glNormal3f(0.0, 1.0, 0.0);
+
+      // Piso da sala principal
+      glMultiTexCoord2f(GL_TEXTURE1, 0.0, 2.5);
+      glVertex3f(5.0, 0.001, -9.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 0.0, 4.5);
+      glVertex3f(5.0, 0.001, -5.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 4.0, 4.5);
+      glVertex3f(13.0, 0.001, -5.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 4.0, 2.5);
+      glVertex3f(13.0, 0.001, -9.0);
+
+      // Piso do comodo complementar
+      glMultiTexCoord2f(GL_TEXTURE1, 1.5, 0.0);
+      glVertex3f(8.0, 0.001, -14.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 1.5, 2.5);
+      glVertex3f(8.0, 0.001, -9.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 4.0, 2.5);
+      glVertex3f(13.0, 0.001, -9.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 4.0, 0.0);
+      glVertex3f(13.0, 0.001, -14.0);
+   glEnd();
+
+   desativarTextura();
+}
+
+static void desenharBlocoTexturizado(GLfloat xa, GLfloat xb, GLfloat ya, GLfloat yb, GLfloat za, GLfloat zb){
+   glBegin(GL_QUADS);
+
+      // Face frontal (+Z)
+      glNormal3f(0.0, 0.0, 1.0);
+      glMultiTexCoord2f(GL_TEXTURE1, xa, ya);
+      glVertex3f(xa, ya, zb);
+      glMultiTexCoord2f(GL_TEXTURE1, xb, ya);
+      glVertex3f(xb, ya, zb);
+      glMultiTexCoord2f(GL_TEXTURE1, xb, yb);
+      glVertex3f(xb, yb, zb);
+      glMultiTexCoord2f(GL_TEXTURE1, xa, yb);
+      glVertex3f(xa, yb, zb);
+
+      // Face traseira (-Z)
+      glNormal3f(0.0, 0.0, -1.0);
+      glMultiTexCoord2f(GL_TEXTURE1, xb, ya);
+      glVertex3f(xb, ya, za);
+      glMultiTexCoord2f(GL_TEXTURE1, xa, ya);
+      glVertex3f(xa, ya, za);
+      glMultiTexCoord2f(GL_TEXTURE1, xa, yb);
+      glVertex3f(xa, yb, za);
+      glMultiTexCoord2f(GL_TEXTURE1, xb, yb);
+      glVertex3f(xb, yb, za);
+
+      // Face direita (+X)
+      glNormal3f(1.0, 0.0, 0.0);
+      glMultiTexCoord2f(GL_TEXTURE1, zb, ya);
+      glVertex3f(xb, ya, zb);
+      glMultiTexCoord2f(GL_TEXTURE1, za, ya);
+      glVertex3f(xb, ya, za);
+      glMultiTexCoord2f(GL_TEXTURE1, za, yb);
+      glVertex3f(xb, yb, za);
+      glMultiTexCoord2f(GL_TEXTURE1, zb, yb);
+      glVertex3f(xb, yb, zb);
+
+      // Face esquerda (-X)
+      glNormal3f(-1.0, 0.0, 0.0);
+      glMultiTexCoord2f(GL_TEXTURE1, za, ya);
+      glVertex3f(xa, ya, za);
+      glMultiTexCoord2f(GL_TEXTURE1, zb, ya);
+      glVertex3f(xa, ya, zb);
+      glMultiTexCoord2f(GL_TEXTURE1, zb, yb);
+      glVertex3f(xa, yb, zb);
+      glMultiTexCoord2f(GL_TEXTURE1, za, yb);
+      glVertex3f(xa, yb, za);
+
+      // Face superior (+Y)
+      glNormal3f(0.0, 1.0, 0.0);
+      glMultiTexCoord2f(GL_TEXTURE1, xa, za);
+      glVertex3f(xa, yb, za);
+      glMultiTexCoord2f(GL_TEXTURE1, xa, zb);
+      glVertex3f(xa, yb, zb);
+      glMultiTexCoord2f(GL_TEXTURE1, xb, zb);
+      glVertex3f(xb, yb, zb);
+      glMultiTexCoord2f(GL_TEXTURE1, xb, za);
+      glVertex3f(xb, yb, za);
+
+      // Face inferior (-Y)
+      glNormal3f(0.0, -1.0, 0.0);
+      glMultiTexCoord2f(GL_TEXTURE1, xa, za);
+      glVertex3f(xa, ya, za);
+      glMultiTexCoord2f(GL_TEXTURE1, xb, za);
+      glVertex3f(xb, ya, za);
+      glMultiTexCoord2f(GL_TEXTURE1, xb, zb);
+      glVertex3f(xb, ya, zb);
+      glMultiTexCoord2f(GL_TEXTURE1, xa, zb);
+      glVertex3f(xa, ya, zb);
+
    glEnd();
 }
 
@@ -31,39 +215,45 @@ static void desenharParedeFundo(void){
    glColor3f(0.53f, 0.28f, 0.28f);
    desenharBloco(-5, -2, 2.94f, 3.0f, -12, -9);
 
+   ativarTextura(texturaReboco);
+
    // SUPERIOR
-   glColor3f (0.95, 0.95, 0.85);
+   glColor3f(0.95, 0.95, 0.85);
+
    // Vao Florinda: x 2.4..4.1, y 0..2.6.
    // Janela Florinda: vao x=-0.80..0.80, y=0.90..2.90.
-   desenharBloco(-2, -0.80f, 1, 5, -9.03f, -8.97f);
-   desenharBloco(0.80f, 2.4f, 1, 5, -9.03f, -8.97f);
-   desenharBloco(-0.80f, 0.80f, 2.90f, 5, -9.03f, -8.97f);
-   desenharBloco(4.1f, 5, 1, 5, -9.03f, -8.97f);
-   desenharBloco(2.4f, 4.1f, 2.6f, 5, -9.03f, -8.97f);
+   desenharBlocoTexturizado(-2, -0.80, 1, 5, -9.03, -8.97);
+   desenharBlocoTexturizado(0.80, 2.4, 1, 5, -9.03, -8.97);
+   desenharBlocoTexturizado(-0.80, 0.80, 2.90, 5, -9.03, -8.97);
+   desenharBlocoTexturizado(4.1, 5, 1, 5, -9.03, -8.97);
+   desenharBlocoTexturizado(2.4, 4.1, 2.6, 5, -9.03, -8.97);
 
    // INFERIOR
-   glColor3f (0.53, 0.28, 0.28);
-   desenharBloco(-5, -0.80f, 0, 1, -9.03f, -8.97f);
-   desenharBloco(0.80f, 2.4f, 0, 1, -9.03f, -8.97f);
-   desenharBloco(-0.80f, 0.80f, 0, 0.90f, -9.03f, -8.97f);
-   desenharBloco(4.1f, 5, 0, 1, -9.03f, -8.97f);
+   glColor3f(0.53, 0.28, 0.28);
+
+   desenharBlocoTexturizado(-5, -0.80, 0, 1, -9.03, -8.97);
+   desenharBlocoTexturizado(0.80, 2.4, 0, 1, -9.03, -8.97);
+   desenharBlocoTexturizado(-0.80, 0.80, 0, 0.90, -9.03, -8.97);
+   desenharBlocoTexturizado(4.1, 5, 0, 1, -9.03, -8.97);
 
    // PRIMEIRO ANDAR
-   glColor3f (1.0, 0.86, 0.34);
+   glColor3f(1.0, 0.86, 0.34);
 
    // Fachada da Gloria
-   desenharBloco(-5, -4.6f, 3, 7, -9.03f, -8.97f);
-   desenharBloco(-2.9f, -2, 3, 7, -9.03f, -8.97f);
-   desenharBloco(-4.6f, -2.9f, 5.6f, 7, -9.03f, -8.97f);
+   desenharBlocoTexturizado(-5, -4.6, 3, 7, -9.03, -8.97);
+   desenharBlocoTexturizado(-2.9, -2, 3, 7, -9.03, -8.97);
+   desenharBlocoTexturizado(-4.6, -2.9, 5.6, 7, -9.03, -8.97);
 
    // Parede lateral esquerda da Gloria
-   desenharBloco(-5.03f, -4.97f, 3, 7, -12, -9);
+   desenharBlocoTexturizado(-5.03, -4.97, 3, 7, -12, -9);
 
    // Parede lateral direita da Gloria
-   desenharBloco(-2.03f, -1.97f, 5, 7, -12, -9);
+   desenharBlocoTexturizado(-2.03, -1.97, 5, 7, -12, -9);
 
    // Parede do fundo da Gloria
-   desenharBloco(-5, -2, 3, 7, -12.03f, -11.97f);
+   desenharBlocoTexturizado(-5, -2, 3, 7, -12.03, -11.97);
+
+   desativarTextura();
 }
 
 static void desenharCasaFlorinda(void){
@@ -117,135 +307,158 @@ static void desenharCasaFlorinda(void){
 }
 
 static void desenharParedeEsquerda(void){
-   glColor3f (1.0, 0.86, 0.34);
-   glPushMatrix();
-       glTranslatef(-5.0, 3.5, -3.0);
-       glScalef(0.06, 7.0, 12.0);
-       glutSolidCube(1.0);
-       glPopMatrix();
+   ativarTextura(texturaReboco);
+
+   glColor3f(1.0, 0.86, 0.34);
+   desenharBlocoTexturizado(-5.03, -4.97, 0, 7, -9, 3);
+
+   desativarTextura();
+}
+
+static void desenharPortaoEntrada(void){
+   ativarTextura(texturaPortao);
+
+   if(texturaPortao != 0)
+      glColor3f(1.0, 1.0, 1.0);
+   else
+      glColor3f(0.45, 0.28, 0.15);
+
+   glBegin(GL_QUADS);
+
+      // Face interna (+X)
+      glNormal3f(1.0, 0.0, 0.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 0.0, 0.0);
+      glVertex3f(-8.97, 0, 7);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 1.0, 0.0);
+      glVertex3f(-8.97, 0, 3);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 1.0, 1.0);
+      glVertex3f(-8.97, 3, 3);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 0.0, 1.0);
+      glVertex3f(-8.97, 3, 7);
+
+      // Face externa (-X)
+      glNormal3f(-1.0, 0.0, 0.0);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 0.0, 0.0);
+      glVertex3f(-9.03, 0, 3);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 1.0, 0.0);
+      glVertex3f(-9.03, 0, 7);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 1.0, 1.0);
+      glVertex3f(-9.03, 3, 7);
+
+      glMultiTexCoord2f(GL_TEXTURE1, 0.0, 1.0);
+      glVertex3f(-9.03, 3, 3);
+
+   glEnd();
+
+   desativarTextura();
+
+   // Acabamento das bordas do portao
+   glColor3f(0.45, 0.28, 0.15);
+
+   glBegin(GL_QUADS);
+
+      // Borda superior
+      glNormal3f(0.0, 1.0, 0.0);
+      glVertex3f(-9.03, 3, 3);
+      glVertex3f(-9.03, 3, 7);
+      glVertex3f(-8.97, 3, 7);
+      glVertex3f(-8.97, 3, 3);
+
+      // Borda inferior
+      glNormal3f(0.0, -1.0, 0.0);
+      glVertex3f(-9.03, 0, 3);
+      glVertex3f(-8.97, 0, 3);
+      glVertex3f(-8.97, 0, 7);
+      glVertex3f(-9.03, 0, 7);
+
+      // Borda lateral (-Z)
+      glNormal3f(0.0, 0.0, -1.0);
+      glVertex3f(-8.97, 0, 3);
+      glVertex3f(-9.03, 0, 3);
+      glVertex3f(-9.03, 3, 3);
+      glVertex3f(-8.97, 3, 3);
+
+      // Borda lateral (+Z)
+      glNormal3f(0.0, 0.0, 1.0);
+      glVertex3f(-9.03, 0, 7);
+      glVertex3f(-8.97, 0, 7);
+      glVertex3f(-8.97, 3, 7);
+      glVertex3f(-9.03, 3, 7);
+
+   glEnd();
 }
 
 static void desenharEntrada(void){
-    glColor3f (1.0, 0.86, 0.34);
-    glPushMatrix();
-    glTranslatef(-7.0, 3.5, 3.0);
-    glScalef(4.0, 7.0, 0.06);
-    glutSolidCube(1.0);
-    glPopMatrix();
+   ativarTextura(texturaReboco);
 
-    glPushMatrix();
-    glTranslatef(-1.5, 3.5, 7.0);
-    glScalef(15.0, 7.0, 0.06);
-    glutSolidCube(1.0);
-    glPopMatrix();
+   glColor3f(1.0, 0.86, 0.34);
 
-    glPushMatrix();
-    glTranslatef(-5.0, 5.0, 5.0);
-    glScalef(0.06, 4.0, 4.0);
-    glutSolidCube(1.0);
-    glPopMatrix();
+   // Parede interna da entrada
+   desenharBlocoTexturizado(-9, -5, 0, 7, 2.97, 3.03);
 
-    glPushMatrix();
-    glTranslatef(-9.0, 5.0, 5.0);
-    glScalef(0.06, 4.0, 4.0);
-    glutSolidCube(1.0);
-    glPopMatrix();
+   // Parede externa da vila
+   desenharBlocoTexturizado(-9, 6, 0, 7, 6.97, 7.03);
 
-    // Portão da entrada
-    glPushMatrix();
-    glTranslatef(-9.0, 1.5, 5.0);
-    glScalef(0.06, 3.0, 4.0);
-    glutSolidCube(1.0);
-    glPopMatrix();
+   // Parede superior interna da entrada
+   desenharBlocoTexturizado(-5.03, -4.97, 3, 7, 3, 7);
 
-    // Teto da entrada
-    glPushMatrix();
-    glTranslatef(-7.0, 7.1, 5.0);
-    glScalef(4.0, 0.2, 4.0);
-    glutSolidCube(1.0);
-    glPopMatrix();
+   // Parede superior externa da entrada
+   desenharBlocoTexturizado(-9.03, -8.97, 3, 7, 3, 7);
+
+   desativarTextura();
+
+   // Portao da entrada
+   desenharPortaoEntrada();
+
+   // Teto da entrada
+   glColor3f(1.0, 0.86, 0.34);
+   desenharBloco(-9, -5, 7, 7.2, 3, 7);
 }
 
 static void desenharEscada(void){
-   // 1º degrau
-   glPushMatrix();
-   glTranslatef(-4.25, 0.15, -1.0);
-   glScalef(1.5, 0.3, 0.5);
+   ativarTextura(texturaChao);
+
    glColor3f(0.59, 0.29, 0.0);
-   glutSolidCube(1.0);
-   glPopMatrix();
+
+   // 1º degrau
+   desenharBlocoTexturizado(-5.0, -3.5, 0.0, 0.3, -1.25, -0.75);
 
    // 2º degrau
-   glPushMatrix();
-   glTranslatef(-4.25, 0.30, -1.5);
-   glScalef(1.5, 0.6, 0.5);
-   glColor3f(0.59, 0.29, 0.0);
-   glutSolidCube(1.0);
-   glPopMatrix();
+   desenharBlocoTexturizado(-5.0, -3.5, 0.0, 0.6, -1.75, -1.25);
 
    // 3º degrau
-   glPushMatrix();
-   glTranslatef(-4.25, 0.45, -2.0);
-   glScalef(1.5, 0.9, 0.5);
-   glColor3f(0.59, 0.29, 0.0);
-   glutSolidCube(1.0);
-   glPopMatrix();
+   desenharBlocoTexturizado(-5.0, -3.5, 0.0, 0.9, -2.25, -1.75);
 
    // 4º degrau
-   glPushMatrix();
-   glTranslatef(-4.25, 0.60, -2.5);
-   glScalef(1.5, 1.2, 0.5);
-   glColor3f(0.59, 0.29, 0.0);
-   glutSolidCube(1.0);
-   glPopMatrix();
+   desenharBlocoTexturizado(-5.0, -3.5, 0.0, 1.2, -2.75, -2.25);
 
-      // 5º degrau - patamar
-   glPushMatrix();
-   glTranslatef(-4.25, 0.75, -3.25);
-   glScalef(1.5, 1.5, 1.0);
-   glColor3f(0.59, 0.29, 0.0);
-   glutSolidCube(1.0);
-   glPopMatrix();
+   // 5º degrau - patamar
+   desenharBlocoTexturizado(-5.0, -3.5, 0.0, 1.5, -3.75, -2.75);
 
    // 6º degrau
-   glPushMatrix();
-   glTranslatef(-4.25, 0.90, -4.0);
-   glScalef(1.5, 1.8, 0.5);
-   glColor3f(0.59, 0.29, 0.0);
-   glutSolidCube(1.0);
-   glPopMatrix();
+   desenharBlocoTexturizado(-5.0, -3.5, 0.0, 1.8, -4.25, -3.75);
 
    // 7º degrau
-   glPushMatrix();
-   glTranslatef(-4.25, 1.05, -4.5);
-   glScalef(1.5, 2.1, 0.5);
-   glColor3f(0.59, 0.29, 0.0);
-   glutSolidCube(1.0);
-   glPopMatrix();
+   desenharBlocoTexturizado(-5.0, -3.5, 0.0, 2.1, -4.75, -4.25);
 
    // 8º degrau
-   glPushMatrix();
-   glTranslatef(-4.25, 1.20, -5.0);
-   glScalef(1.5, 2.4, 0.5);
-   glColor3f(0.59, 0.29, 0.0);
-   glutSolidCube(1.0);
-   glPopMatrix();
+   desenharBlocoTexturizado(-5.0, -3.5, 0.0, 2.4, -5.25, -4.75);
 
    // 9º degrau
-   glPushMatrix();
-   glTranslatef(-4.25, 1.35, -5.5);
-   glScalef(1.5, 2.7, 0.5);
-   glColor3f(0.59, 0.29, 0.0);
-   glutSolidCube(1.0);
-   glPopMatrix();
+   desenharBlocoTexturizado(-5.0, -3.5, 0.0, 2.7, -5.75, -5.25);
 
-   // 10º degrau - patamar superior
-   glPushMatrix();
-   glTranslatef(-3.5, 1.50, -7.375);
-   glScalef(3.0, 3.0, 3.25);
    glColor3f(0.53, 0.28, 0.28);
-   glutSolidCube(1.0);
-   glPopMatrix();
+   // 10º degrau - patamar superior
+   desenharBlocoTexturizado(-5.0, -2.0, 0.0, 3.0, -9.0, -5.75);
+
+   desativarTextura();
 }
 
 static void desenharCorrimao(void){
@@ -343,146 +556,98 @@ static void desenharCorrimao(void){
 }
 
 static void desenharCasaClotilde(void){
+   ativarTextura(texturaReboco);
+
    //Frente Clotilde
-   glColor3f (1.0, 0.86, 0.34);
+   glColor3f(1.0, 0.86, 0.34);
    // Vao Clotilde: z -7.85..-6.15, y 0..2.6.
-   desenharBloco(4.97f, 5.03f, 0, 5, -9, -7.85f);
-   desenharBloco(4.97f, 5.03f, 0, 5, -6.15f, -5);
-   desenharBloco(4.97f, 5.03f, 2.6f, 5, -7.85f, -6.15f);
+   desenharBlocoTexturizado(4.97, 5.03, 0, 5, -9, -7.85);
+   desenharBlocoTexturizado(4.97, 5.03, 0, 5, -6.15, -5);
+   desenharBlocoTexturizado(4.97, 5.03, 2.6, 5, -7.85, -6.15);
 
    //Lateral Clotilde
    // Janela Clotilde: vao x=5.40..7.10, y=0.90..2.90.
-   desenharBloco(5, 5.40f, 0, 5, -5.03f, -4.97f);
-   desenharBloco(7.10f, 13, 0, 5, -5.03f, -4.97f);
-   desenharBloco(5.40f, 7.10f, 0, 0.90f, -5.03f, -4.97f);
-   desenharBloco(5.40f, 7.10f, 2.90f, 5, -5.03f, -4.97f);
+   desenharBlocoTexturizado(5, 5.40, 0, 5, -5.03, -4.97);
+   desenharBlocoTexturizado(7.10, 13, 0, 5, -5.03, -4.97);
+   desenharBlocoTexturizado(5.40, 7.10, 0, 0.90, -5.03, -4.97);
+   desenharBlocoTexturizado(5.40, 7.10, 2.90, 5, -5.03, -4.97);
 
    //Lateral Clotilde
-   glPushMatrix();
-       glTranslatef(6.500f, 2.500f, -9.000f);
-       glScalef(3.000f, 5.000f, 0.060f);
-       glutSolidCube(1.0);
-       glPopMatrix();
+   desenharBlocoTexturizado(5, 8, 0, 5, -9.03, -8.97);
 
    //Lateral
-   glPushMatrix();
-       glTranslatef(8.000f, 2.500f, -11.500f);
-       glScalef(0.060f, 5.000f, 5.000f);
-       glutSolidCube(1.0);
-       glPopMatrix();
+   desenharBlocoTexturizado(7.97, 8.03, 0, 5, -14, -9);
 
    //Lateral
-   glPushMatrix();
-       glTranslatef(10.500f, 2.500f, -14.000f);
-       glScalef(5.000f, 5.000f, 0.060f);
-       glutSolidCube(1.0);
-       glPopMatrix();
+   desenharBlocoTexturizado(8, 13, 0, 5, -14.03, -13.97);
 
    //Fundo
-   glPushMatrix();
-       glTranslatef(13.000f, 2.500f, -9.500f);
-       glScalef(0.060f, 5.000f, 9.000f);
-       glutSolidCube(1.0);
-       glPopMatrix();
+   desenharBlocoTexturizado(12.97, 13.03, 0, 5, -14, -5);
+
+   desativarTextura();
 }
 
 static void desenharCasaMadruga(void){
+   ativarTextura(texturaReboco);
+
    //Frente Superior Madruga
-   glColor3f (0.72, 0.84, 0.91);
+   glColor3f(0.72, 0.84, 0.91);
    // Vao Madruga: z 1.4..3.1, y 0..2.6.
    // Janela Madruga: vao z=-1.10..0.60, y=0.90..2.90.
-   desenharBloco(5.97f, 6.03f, 1, 5, -2, -1.10f);
-   desenharBloco(5.97f, 6.03f, 1, 5, 0.60f, 1.4f);
-   desenharBloco(5.97f, 6.03f, 2.90f, 5, -1.10f, 0.60f);
-   desenharBloco(5.97f, 6.03f, 1, 5, 3.1f, 7);
-   desenharBloco(5.97f, 6.03f, 2.6f, 5, 1.4f, 3.1f);
+   desenharBlocoTexturizado(5.97, 6.03, 1, 5, -2, -1.10);
+   desenharBlocoTexturizado(5.97, 6.03, 1, 5, 0.60, 1.4);
+   desenharBlocoTexturizado(5.97, 6.03, 2.90, 5, -1.10, 0.60);
+   desenharBlocoTexturizado(5.97, 6.03, 1, 5, 3.1, 7);
+   desenharBlocoTexturizado(5.97, 6.03, 2.6, 5, 1.4, 3.1);
 
    //Frente Inferior Madruga
-   glColor3f (0.62, 0.64, 0.91);
-   desenharBloco(5.97f, 6.03f, 0, 1, -2, -1.10f);
-   desenharBloco(5.97f, 6.03f, 0, 1, 0.60f, 1.4f);
-   desenharBloco(5.97f, 6.03f, 0, 0.90f, -1.10f, 0.60f);
-   desenharBloco(5.97f, 6.03f, 0, 1, 3.1f, 7);
+   glColor3f(0.62, 0.64, 0.91);
+   desenharBlocoTexturizado(5.97, 6.03, 0, 1, -2, -1.10);
+   desenharBlocoTexturizado(5.97, 6.03, 0, 1, 0.60, 1.4);
+   desenharBlocoTexturizado(5.97, 6.03, 0, 0.90, -1.10, 0.60);
+   desenharBlocoTexturizado(5.97, 6.03, 0, 1, 3.1, 7);
 
    //Lateral Inferior Madruga
-   glColor3f (0.62, 0.64, 0.91);
-   glPushMatrix();
-       glTranslatef(12.000f, 0.500f, -2.000f);
-       glScalef(12.000f, 1.000f, 0.060f);
-       glutSolidCube(1.0);
-       glPopMatrix();
+   glColor3f(0.62, 0.64, 0.91);
+   desenharBlocoTexturizado(6, 18, 0, 1, -2.03, -1.97);
 
    //Lateral Superior Madruga
-   glColor3f (0.72, 0.84, 0.91);
-   glPushMatrix();
-       glTranslatef(12.000f, 3.000f, -2.000f);
-       glScalef(12.000f, 4.000f, 0.060f);
-       glutSolidCube(1.0);
-       glPopMatrix();
+   glColor3f(0.72, 0.84, 0.91);
+   desenharBlocoTexturizado(6, 18, 1, 5, -2.03, -1.97);
 
    //Fundo Superior Madruga
-   glColor3f (0.72, 0.84, 0.91);
-   glPushMatrix();
-       glTranslatef(18.000f, 3.000f, 2.500f);
-       glScalef(0.060f, 4.000f, 9.000f);
-       glutSolidCube(1.0);
-       glPopMatrix();
+   glColor3f(0.72, 0.84, 0.91);
+   desenharBlocoTexturizado(17.97, 18.03, 1, 5, -2, 7);
 
    //Fundo Inferior Madruga
-   glColor3f (0.62, 0.64, 0.91);
-   glPushMatrix();
-       glTranslatef(18.000f, 0.500f, 2.500f);
-       glScalef(0.060f, 1.000f, 9.000f);
-       glutSolidCube(1.0);
-       glPopMatrix();
+   glColor3f(0.62, 0.64, 0.91);
+   desenharBlocoTexturizado(17.97, 18.03, 0, 1, -2, 7);
 
    //Lateral Inferior Madruga
-   glColor3f (0.62, 0.64, 0.91);
-   glPushMatrix();
-       glTranslatef(12.000f, 0.500f, 7.000f);
-       glScalef(12.000f, 1.000f, 0.060f);
-       glutSolidCube(1.0);
-       glPopMatrix();
+   glColor3f(0.62, 0.64, 0.91);
+   desenharBlocoTexturizado(6, 18, 0, 1, 6.97, 7.03);
 
    //Lateral Superior Madruga
-   glColor3f (0.72, 0.84, 0.91);
-   glPushMatrix();
-       glTranslatef(12.000f, 3.000f, 7.000f);
-       glScalef(12.000f, 4.000f, 0.060f);
-       glutSolidCube(1.0);
-       glPopMatrix();
+   glColor3f(0.72, 0.84, 0.91);
+   desenharBlocoTexturizado(6, 18, 1, 5, 6.97, 7.03);
 
    //Parede Superior Quarto Chiquinha
-   glColor3f (0.72, 0.84, 0.91);
-   glPushMatrix();
-       glTranslatef(12.000f, 3.000f, -0.250f);
-       glScalef(0.060f, 4.000f, 3.500f);
-       glutSolidCube(1.0);
-       glPopMatrix();
+   glColor3f(0.72, 0.84, 0.91);
+   desenharBlocoTexturizado(11.97, 12.03, 1, 5, -2, 1.5);
 
    //Parede Inferior Quarto Chiquinha
-   glColor3f (0.62, 0.64, 0.91);
-   glPushMatrix();
-       glTranslatef(12.000f, 0.500f, -0.250f);
-       glScalef(0.060f, 1.000f, 3.500f);
-       glutSolidCube(1.0);
-       glPopMatrix();
+   glColor3f(0.62, 0.64, 0.91);
+   desenharBlocoTexturizado(11.97, 12.03, 0, 1, -2, 1.5);
 
    //Lateral Inferior Quarto Chiquinha
-   glColor3f (0.62, 0.64, 0.91);
-   glPushMatrix();
-       glTranslatef(15.000f, 0.500f, 1.500f);
-       glScalef(6.000f, 1.000f, 0.060f);
-       glutSolidCube(1.0);
-       glPopMatrix();
+   glColor3f(0.62, 0.64, 0.91);
+   desenharBlocoTexturizado(12, 18, 0, 1, 1.47, 1.53);
 
    //Lateral Superior Quarto Chiquinha
-   glColor3f (0.72, 0.84, 0.91);
-   glPushMatrix();
-       glTranslatef(15.000f, 3.000f, 1.500f);
-       glScalef(6.000f, 4.000f, 0.060f);
-       glutSolidCube(1.0);
-       glPopMatrix();
+   glColor3f(0.72, 0.84, 0.91);
+   desenharBlocoTexturizado(12, 18, 1, 5, 1.47, 1.53);
+
+   desativarTextura();
 }
 
 static void desenharTetos(void){
@@ -502,10 +667,23 @@ static void desenharTetos(void){
     desenharBloco(-5, -2, 7, 7.2, -12, -9);
 }
 
+static void desenharParedePassagem(void){
+   ativarTextura(texturaReboco);
+
+   glColor3f(1.0, 0.86, 0.34);
+   desenharBlocoTexturizado(12.97, 13.03, 0, 5, -5, -2);
+
+   desativarTextura();
+}
+
 void desenharCenarioSolido(void){
     desenharChao();
+    desenharPisoMadruga();
+    desenharPisoFlorinda();
+    desenharPisoClotilde();
     desenharParedeFundo();
     desenharParedeEsquerda();
+    desenharParedePassagem();
 
     desenharPorta();
     desenharMolduraPorta();

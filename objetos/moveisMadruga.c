@@ -1,6 +1,7 @@
 #include "moveisMadruga.h"
 #include "geometria.h"
 #include "colisoes.h"
+#include "texturas.h"
 
 static void desenharSofa(void){
    // Pes de sustentacao
@@ -162,6 +163,30 @@ static void desenharTelevisao(void){
    glColor3f(0.16, 0.19, 0.21);
    desenharBloco(6.57, 6.58, 1.26, 1.66, 4.385, 4.915);
 
+   // Textura da tela
+   if(texturaTelaMadruga != 0){
+      ativarTextura(texturaTelaMadruga);
+      glColor3f(1.0, 1.0, 1.0);
+
+      glBegin(GL_QUADS);
+         glNormal3f(1.0, 0.0, 0.0);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 0.0, 0.0);
+         glVertex3f(6.581, 1.26, 4.915);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 1.0, 0.0);
+         glVertex3f(6.581, 1.26, 4.385);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 1.0, 1.0);
+         glVertex3f(6.581, 1.66, 4.385);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 0.0, 1.0);
+         glVertex3f(6.581, 1.66, 4.915);
+      glEnd();
+
+      desativarTextura();
+   }
+
    // Botao principal
    glColor3f(0.15, 0.15, 0.15);
    desenharCilindroEntrePontos(6.57, 1.60, 4.99, 6.59, 1.60, 4.99, 0.025, 0.025, 16);
@@ -175,7 +200,7 @@ static void desenharTelevisao(void){
    desenharCilindroEntrePontos(6.38, 1.46, 4.325, 6.38, 1.46, 4.315, 0.075, 0.075, 20);
 }
 
-static void desenharQuadro(GLfloat x, GLfloat y, GLfloat z, GLfloat largura, GLfloat altura, GLfloat rotacao){
+static void desenharQuadro(GLfloat x, GLfloat y, GLfloat z, GLfloat largura, GLfloat altura, GLfloat rotacao, GLuint textura){
    glPushMatrix();
    glTranslatef(x, y, z);
    glRotatef(rotacao, 0.0, 1.0, 0.0);
@@ -184,22 +209,46 @@ static void desenharQuadro(GLfloat x, GLfloat y, GLfloat z, GLfloat largura, GLf
    glColor3f(0.35, 0.23, 0.14);
    desenharBloco(-largura / 2, largura / 2, 0.0, altura, 0.0, 0.04);
 
-   // Superficie que recebera a textura
+   // Base da pintura
    glColor3f(0.82, 0.78, 0.68);
    desenharBloco(-largura / 2 + 0.04, largura / 2 - 0.04, 0.04, altura - 0.04, 0.04, 0.05);
+
+   // Textura da pintura
+   if(textura != 0){
+      ativarTextura(textura);
+      glColor3f(1.0, 1.0, 1.0);
+
+      glBegin(GL_QUADS);
+         glNormal3f(0.0, 0.0, 1.0);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 0.0, 0.0);
+         glVertex3f(-largura / 2 + 0.04, 0.04, 0.051);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 1.0, 0.0);
+         glVertex3f(largura / 2 - 0.04, 0.04, 0.051);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 1.0, 1.0);
+         glVertex3f(largura / 2 - 0.04, altura - 0.04, 0.051);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 0.0, 1.0);
+         glVertex3f(-largura / 2 + 0.04, altura - 0.04, 0.051);
+      glEnd();
+
+      desativarTextura();
+   }
 
    glPopMatrix();
 }
 
 static void desenharQuadros(void){
    // Parede lateral do sofa
-   desenharQuadro(8.80, 2.10, -1.97, 0.80, 1.00, 0.0);
+   desenharQuadro(8.80, 2.10, -1.97, 0.80, 1.00, 0.0, texturaQuadroMadruga1);
 
    // Parede frontal da casa
-   desenharQuadro(6.03, 1.25, 6.20, 0.70, 0.90, 90.0);
+   desenharQuadro(6.03, 1.25, 6.20, 0.70, 0.90, 90.0, texturaQuadroMadruga2);
 
    // Parede lateral oposta
-   desenharQuadro(14.40, 2.10, 1.53, 0.90, 0.70, 0.0);
+   desenharQuadro(14.40, 2.10, 1.53, 0.90, 0.70, 0.0, texturaQuadroMadruga3);
 }
 
 void desenharMoveisMadruga(void){

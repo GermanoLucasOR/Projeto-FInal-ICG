@@ -23,6 +23,7 @@ static const char *codigoVertexShader =
     "varying vec3 posicaoFragmentoCamera;\n"
     "varying vec4 corObjeto;\n"
     "varying vec4 coordenadaSombra;\n"
+    "varying vec2 coordenadaTextura;\n"
 
     "void main()\n"
     "{\n"
@@ -38,6 +39,8 @@ static const char *codigoVertexShader =
 
     "    corObjeto = gl_Color;\n"
 
+    "    coordenadaTextura = gl_MultiTexCoord1.st;\n"
+
     "    gl_Position = ftransform();\n"
     "}\n";
 
@@ -49,6 +52,8 @@ static const char *codigoFragmentShader =
     "#define MAX_REGIOES " STRINGIFICAR(MAX_REGIOES) "\n"
 
     "uniform sampler2DShadow shadowMap;\n"
+    "uniform sampler2D texturaObjeto;\n"
+    "uniform bool usarTextura;\n"
     "uniform float emissao;\n"
     "uniform mat4 inversaVisaoCamera;\n"
 
@@ -68,6 +73,7 @@ static const char *codigoFragmentShader =
     "varying vec3 posicaoFragmentoCamera;\n"
     "varying vec4 corObjeto;\n"
     "varying vec4 coordenadaSombra;\n"
+    "varying vec2 coordenadaTextura;\n"
 
     "float calcularSombra()\n"
     "{\n"
@@ -205,10 +211,20 @@ static const char *codigoFragmentShader =
     "        (1.0 - sombra) * difusa * luzSolar +\n"
     "        calcularLuzesLampadas(N);\n"
 
-    "    vec3 corFinal = mix(corObjeto.rgb * iluminacao,\n"
-    "                        corObjeto.rgb, emissao);\n"
+    // Cor base do objeto
+    "    vec4 corBase = corObjeto;\n"
 
-    "    gl_FragColor = vec4(corFinal, corObjeto.a);\n"
+    // Aplicar textura quando habilitada
+    "    if (usarTextura)\n"
+    "    {\n"
+    "        corBase *= texture2D(texturaObjeto, coordenadaTextura);\n"
+    "    }\n"
+
+    // Aplicar iluminacao e emissao
+    "    vec3 corFinal = mix(corBase.rgb * iluminacao,\n"
+    "                        corBase.rgb, emissao);\n"
+
+    "    gl_FragColor = vec4(corFinal, corBase.a);\n"
     "}\n";
 
 static GLuint compilarShader(GLenum tipo, const char *codigo){
@@ -300,6 +316,12 @@ void ativarSombras(void){
     glBindTexture(GL_TEXTURE_2D, shadowMap);
 
     glUniform1i(glGetUniformLocation(programaSombras, "shadowMap"), 0);
+
+    // Unidade de textura dos objetos
+    glUniform1i(glGetUniformLocation(programaSombras, "texturaObjeto"), 1);
+
+    // Texturizacao inicialmente desativada
+    glUniform1i(glGetUniformLocation(programaSombras, "usarTextura"), 0);
 
     // Vetores com os dados das lampadas
     GLfloat posicoes[NUM_LAMPADAS][3];
@@ -400,4 +422,15 @@ void definirEmissao(GLfloat valor){
     }
 }
 
+void definirUsoTextura(int estado){
+    GLint programaAtual;
+
+    glGetIntegerv(GL_CURRENT_PROGRAM, &programaAtual);
+
+    if(programaAtual != 0 && (GLuint)programaAtual == programaSombras){
+        GLint local = glGetUniformLocation(programaSombras, "usarTextura");
+
+        glUniform1i(local, estado != 0);
+    }
+}
 

@@ -6,6 +6,7 @@
 #include "iluminacao.h"
 #include "sombras.h"
 #include "shaders.h"
+#include "texturas.h"
 
 #include "objetos/portas.h"
 #include "objetos/janelas.h"
@@ -55,13 +56,33 @@ static void atualizar(int valor){
     glutTimerFunc(16, atualizar, 0);
 }
 
-static void init (void) {
+static void init(void){
    glClearColor(0.53, 0.81, 0.92, 1.0);
    glEnable(GL_DEPTH_TEST);
 
    configurarIluminacao();
    inicializarSombras();
    inicializarShaders();
+
+   // Carregamento das texturas
+   texturaChao = carregarTextura("texturas/chao/concreto.jpeg");
+   texturaPisoMadruga = carregarTextura("texturas/chao/pisoMadruga.jpeg");
+   texturaPisoFlorinda = carregarTextura("texturas/chao/pisoFlorinda.jpeg");
+   texturaPisoClotilde = carregarTextura("texturas/chao/pisoClotilde.jpeg");
+   texturaReboco = carregarTextura("texturas/paredes/reboco.jpeg");
+   texturaPortao = carregarTextura("texturas/portas/portao.jpeg");
+   texturaQuadroMadruga1 = carregarTextura("texturas/quadros/SeuMadruga.jpeg");
+   texturaQuadroMadruga2 = carregarTextura("texturas/quadros/caveira.jpg");
+   texturaQuadroMadruga3 = carregarTextura("texturas/quadros/Chiquinha.jpg");
+   texturaQuadroFlorinda1 = carregarTextura("texturas/quadros/DonaFlorinda.jpeg");
+   texturaQuadroFlorinda2 = carregarTextura("texturas/quadros/Quico.jpeg");
+   texturaQuadroFlorinda3 = carregarTextura("texturas/quadros/paisagem1.jpeg");
+   texturaQuadroFlorinda4 = carregarTextura("texturas/quadros/Federico.jpeg");
+   texturaQuadroClotilde1 = carregarTextura("texturas/quadros/paisagem2.jpeg");
+   texturaQuadroClotilde2 = carregarTextura("texturas/quadros/DonaClotilde.jpg");
+   texturaQuadroClotilde3 = carregarTextura("texturas/quadros/SeuMadruga.jpeg");
+   texturaTelaMadruga = carregarTextura("texturas/objetos/Chapolin.jpeg");
+   texturaTelaFlorinda = carregarTextura("texturas/objetos/Hector.jpg");
 }
 
 int main(int argc, char** argv){

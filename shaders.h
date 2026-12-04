@@ -17,4 +17,7 @@ void desativarSombras(void);
 // Controle da emissao luminosa
 void definirEmissao(GLfloat valor);
 
+// Controle da texturizacao
+void definirUsoTextura(int estado);
+
 #endif

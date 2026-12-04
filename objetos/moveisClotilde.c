@@ -1,6 +1,7 @@
 #include "moveisClotilde.h"
 #include "geometria.h"
 #include "colisoes.h"
+#include "texturas.h"
 
 static void desenharSofa(){
    // Base de madeira
@@ -237,7 +238,7 @@ static void desenharArmario(void){
    desenharBloco(8.72, 8.75, 1.02, 1.07, -10.81, -10.56);
 }
 
-static void desenharQuadro(GLfloat x, GLfloat y, GLfloat z, GLfloat largura, GLfloat altura, GLfloat rotacao){
+static void desenharQuadro(GLfloat x, GLfloat y, GLfloat z, GLfloat largura, GLfloat altura, GLfloat rotacao, GLuint textura){
    glPushMatrix();
    glTranslatef(x, y, z);
    glRotatef(rotacao, 0.0, 1.0, 0.0);
@@ -250,18 +251,42 @@ static void desenharQuadro(GLfloat x, GLfloat y, GLfloat z, GLfloat largura, GLf
    glColor3f(0.82, 0.78, 0.68);
    desenharBloco(-largura / 2 + 0.04, largura / 2 - 0.04, 0.04, altura - 0.04, 0.04, 0.05);
 
+   // Textura da pintura
+   if(textura != 0){
+      ativarTextura(textura);
+      glColor3f(1.0, 1.0, 1.0);
+
+      glBegin(GL_QUADS);
+         glNormal3f(0.0, 0.0, 1.0);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 0.0, 0.0);
+         glVertex3f(-largura / 2 + 0.04, 0.04, 0.051);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 1.0, 0.0);
+         glVertex3f(largura / 2 - 0.04, 0.04, 0.051);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 1.0, 1.0);
+         glVertex3f(largura / 2 - 0.04, altura - 0.04, 0.051);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 0.0, 1.0);
+         glVertex3f(-largura / 2 + 0.04, altura - 0.04, 0.051);
+      glEnd();
+
+      desativarTextura();
+   }
+
    glPopMatrix();
 }
 
 static void desenharQuadros(void){
    // Quadro acima do sofa
-   desenharQuadro(10.40, 2.10, -5.04, 1.40, 0.90, 180.0);
+   desenharQuadro(10.40, 2.10, -5.04, 1.40, 0.90, 180.0, texturaQuadroClotilde1);
 
    // Quadro acima do armario
-   desenharQuadro(8.04, 2.00, -11.20, 0.90, 1.10, 90.0);
+   desenharQuadro(8.04, 2.00, -11.20, 0.90, 1.10, 90.0, texturaQuadroClotilde2);
 
    // Quadro acima da mesa pequena
-   desenharQuadro(9.40, 1.90, -13.96, 0.80, 0.95, 0.0);
+   desenharQuadro(9.40, 1.90, -13.96, 0.80, 0.95, 0.0, texturaQuadroClotilde3);
 }
 
 void desenharMoveisClotilde(void){
