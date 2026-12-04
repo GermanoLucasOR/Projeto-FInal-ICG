@@ -258,6 +258,9 @@ int verificarColisoes(GLfloat x, GLfloat z, GLfloat pes){
     // Paredes da Clotilde, do corredor e do Madruga.
     if (colisaoParedeHorizontal3D(x,z,pes,-5.0,5.0,13.0,0.0,5.0)) return 1;
 
+    // Parede de fechamento da passagem para o segundo patio
+    if(colisaoCaixa(x, z, pes, 12.97, 13.03, 0, 5, -5, -2)) return 1;
+
     // Os nove degraus, com a mesma geometria do desenho.
     if (colisaoDegrau(x,z,pes,-5.0,-3.5,-1.25,-0.75,0.3)) return 1;
     if (colisaoDegrau(x,z,pes,-5.0,-3.5,-1.75,-1.25,0.6)) return 1;

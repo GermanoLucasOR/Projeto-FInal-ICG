@@ -1,6 +1,7 @@
 #include "moveisFlorinda.h"
 #include "geometria.h"
 #include "colisoes.h"
+#include "texturas.h"
 
 static void desenharSofa(void){
    // Base de sustentacao
@@ -106,6 +107,30 @@ static void desenharTV(void){
    // Tela
    glColor3f(0.12, 0.15, 0.16);
    desenharBloco(4.28, 4.30, 0.85, 1.30, -11.975, -11.375);
+
+   // Textura da tela
+   if(texturaTelaFlorinda != 0){
+      ativarTextura(texturaTelaFlorinda);
+      glColor3f(1.0, 1.0, 1.0);
+
+      glBegin(GL_QUADS);
+         glNormal3f(-1.0, 0.0, 0.0);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 0.0, 0.0);
+         glVertex3f(4.279, 0.85, -11.975);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 1.0, 0.0);
+         glVertex3f(4.279, 0.85, -11.375);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 1.0, 1.0);
+         glVertex3f(4.279, 1.30, -11.375);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 0.0, 1.0);
+         glVertex3f(4.279, 1.30, -11.975);
+      glEnd();
+
+      desativarTextura();
+   }
 
    // Painel de controles
    glColor3f(0.22, 0.21, 0.19);
@@ -249,7 +274,7 @@ static void desenharTapete(void){
    desenharBloco(-0.75, 1.45, 0.005, 0.015, -13.20, -10.00);
 }
 
-static void desenharQuadro(GLfloat x, GLfloat y, GLfloat z, GLfloat largura, GLfloat altura, GLfloat rotacao){
+static void desenharQuadro(GLfloat x, GLfloat y, GLfloat z, GLfloat largura, GLfloat altura, GLfloat rotacao, GLuint textura){
    glPushMatrix();
    glTranslatef(x, y, z);
    glRotatef(rotacao, 0.0, 1.0, 0.0);
@@ -262,19 +287,43 @@ static void desenharQuadro(GLfloat x, GLfloat y, GLfloat z, GLfloat largura, GLf
    glColor3f(0.82, 0.78, 0.68);
    desenharBloco(-largura / 2 + 0.04, largura / 2 - 0.04, 0.04, altura - 0.04, 0.04, 0.05);
 
+   // Textura da pintura
+   if(textura != 0){
+      ativarTextura(textura);
+      glColor3f(1.0, 1.0, 1.0);
+
+      glBegin(GL_QUADS);
+         glNormal3f(0.0, 0.0, 1.0);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 0.0, 0.0);
+         glVertex3f(-largura / 2 + 0.04, 0.04, 0.051);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 1.0, 0.0);
+         glVertex3f(largura / 2 - 0.04, 0.04, 0.051);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 1.0, 1.0);
+         glVertex3f(largura / 2 - 0.04, altura - 0.04, 0.051);
+
+         glMultiTexCoord2f(GL_TEXTURE1, 0.0, 1.0);
+         glVertex3f(-largura / 2 + 0.04, altura - 0.04, 0.051);
+      glEnd();
+
+      desativarTextura();
+   }
+
    glPopMatrix();
 }
 
 static void desenharQuadros(void){
    // Quadros acima do sofa
-   desenharQuadro(-1.96, 2.00, -12.25, 0.75, 0.95, 90.0);
-   desenharQuadro(-1.96, 2.00, -10.95, 0.75, 0.95, 90.0);
+   desenharQuadro(-1.96, 2.00, -12.25, 0.75, 0.95, 90.0, texturaQuadroFlorinda1);
+   desenharQuadro(-1.96, 2.00, -10.95, 0.75, 0.95, 90.0, texturaQuadroFlorinda2);
 
    // Quadro grande acima do armario
-   desenharQuadro(-1.96, 1.90, -16.20, 1.80, 1.10, 90.0);
+   desenharQuadro(-1.96, 1.90, -16.20, 1.80, 1.10, 90.0, texturaQuadroFlorinda3);
 
    // Quadro na parede dos fundos
-   desenharQuadro(1.50, 2.00, -18.96, 0.90, 1.10, 0.0);
+   desenharQuadro(1.50, 2.00, -18.96, 0.90, 1.10, 0.0, texturaQuadroFlorinda4);
 }
 
 void desenharMoveisFlorinda(void){
