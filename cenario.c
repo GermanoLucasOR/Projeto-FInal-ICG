@@ -8,6 +8,7 @@
 #include "objetos/tanques.h"
 #include "objetos/caixotes.h"
 #include "objetos/botijoes.h"
+#include "objetos/amarelinha.h"
 #include "objetos/vassoura.h"
 
 #include "objetos/portas.h"
@@ -706,6 +707,8 @@ void desenharCenarioSolido(void){
 
     desenharLampadas();
     desenharInterruptores();
+
+    desenharAmarelinha();
 
     // Objetos externos da Vila
     desenharBarril();

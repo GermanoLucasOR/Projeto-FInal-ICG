@@ -1,6 +1,7 @@
 #include "portas.h"
 #include "geometria.h"
 #include "globais.h"
+#include "numeros.h"
 
 #include <math.h>
 
@@ -26,16 +27,44 @@ static Porta portas[4] = {
 // Folha local, com dobradica na origem: a geometria acompanha a rotacao.
 static void desenharFolhaPorta(int i){
     Porta *p = &portas[i];
+
     glPushMatrix();
+
     glTranslatef(p->x, p->y, p->z);
     glRotatef(p->angulo * p->sentido, 0, 1, 0);
-    glColor3f(0.59f, 0.29f, 0.0f);
+
+    glColor3f(0.59, 0.29, 0.0);
+
     if (p->eixoX)
-        desenharBloco(0, p->largura, 0, p->altura, -0.025f, 0.025f);
+        desenharBloco(0, p->largura, 0, p->altura, -0.025, 0.025);
     else if (i == 2)
-        desenharBloco(-0.025f, 0.025f, 0, p->altura, -p->largura, 0);
+        desenharBloco(-0.025, 0.025, 0, p->altura, -p->largura, 0);
     else
-        desenharBloco(-0.025f, 0.025f, 0, p->altura, 0, p->largura);
+        desenharBloco(-0.025, 0.025, 0, p->altura, 0, p->largura);
+
+    // Numeros das portas
+    switch(i){
+        case 0:
+            // Dona Florinda - 14
+            desenharNumero(14, 0.5875, 2.00, 0.030, 0.25, 0.0);
+            break;
+
+        case 1:
+            // Dona Clotilde - 71
+            desenharNumero(71, -0.030, 2.00, 0.5875, 0.25, -90.0);
+            break;
+
+        case 2:
+            // Seu Madruga - 72
+            desenharNumero(72, -0.030, 2.00, -0.9125, 0.25, -90.0);
+            break;
+
+        case 3:
+            // Dona Gloria - 24
+            desenharNumero(24, 0.5875, 2.00, 0.030, 0.25, 0.0);
+            break;
+    }
+
     glPopMatrix();
 }
 

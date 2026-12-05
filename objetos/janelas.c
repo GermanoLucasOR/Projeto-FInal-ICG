@@ -14,9 +14,9 @@ typedef struct {
 } Janela;
 
 static Janela janelas[3] = {
-    {-0.75f, 1.0f, -8.94f, 1.50f, 1.80f, 0, 0,  1, 1},
-    { 5.50f, 1.0f, -4.94f, 1.50f, 1.80f, 0, 0,  1, 1},
-    { 5.94f, 1.0f, -1.00f, 1.50f, 1.80f, 0, 0, -1, 0}
+    {-0.75, 1.0, -8.94, 1.50, 1.80, 0, 0, 1, 1},
+    { 5.50, 1.0, -4.94, 1.50, 1.80, 0, 0, 1, 1},
+    { 5.94, 1.0, -1.00, 1.50, 1.80, 0, 0, 1, 0}
 };
 
 // Desenha o vidro SEM escrever profundidade, depois das partes opacas.
