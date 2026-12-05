@@ -8,6 +8,7 @@
 #include "objetos/tanques.h"
 #include "objetos/caixotes.h"
 #include "objetos/botijoes.h"
+#include "objetos/vassoura.h"
 
 #include "objetos/portas.h"
 #include "objetos/janelas.h"
@@ -717,5 +718,6 @@ void desenharCenarioSolido(void){
     desenharMoveisMadruga();
     desenharMoveisFlorinda();
     desenharMoveisClotilde();
+    desenharVassoura();
 }
 

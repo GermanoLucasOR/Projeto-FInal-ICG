@@ -10,6 +10,7 @@
 
 #include "objetos/portas.h"
 #include "objetos/janelas.h"
+#include "objetos/vassoura.h"
 
 #include <GL/freeglut.h>
 #include <stdlib.h>
@@ -49,6 +50,7 @@ static void atualizar(int valor){
     atualizarFisica();
     atualizarPortas();
     atualizarJanelas();
+    atualizarVassoura();
 
     glutPostRedisplay();
 
