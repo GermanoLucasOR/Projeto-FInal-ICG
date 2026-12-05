@@ -76,7 +76,7 @@ GLuint carregarTextura(const char *caminho){
     // Retornar a unidade de textura principal
     glActiveTexture(GL_TEXTURE0);
 
-    printf("Textura carregada: %s (%dx%d)\n", caminho, largura, altura);
+    //printf("Textura carregada: %s (%dx%d)\n", caminho, largura, altura);
 
     return textura;
 }
